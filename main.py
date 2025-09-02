@@ -1,7 +1,7 @@
 import os
 import shutil
 
-path = "/Users/dan/Downloads"
+path = input("Enter the path to the directory you want to organise: ")
 
 contents = os.listdir(path)
 
