@@ -11,20 +11,18 @@ archives = (".zip", ".rar", ".7z")
 disk_images = (".iso", ".dmg", ".vdi")
 
 
+def move_file(file, folder):
+    if not os.path.exists(f"{path}/{folder}"):
+        os.mkdir(f"{path}/{folder}")
+    shutil.move(f"{path}/{file}", f"{path}/{folder}/{file}")
+
+
 for file in contents:
     if file.endswith(images):
-        if not os.path.exists(f"{path}/Images"):
-            os.mkdir(f"{path}/Images")
-        shutil.move(f"{path}/{file}", f"{path}/Images/{file}")
+        move_file(file, "Images")
     elif file.endswith(docs):
-        if not os.path.exists(f"{path}/Docs"):
-            os.mkdir(f"{path}/Docs")
-        shutil.move(f"{path}/{file}", f"{path}/Docs/{file}")
+        move_file(file, "Documents")
     elif file.endswith(archives):
-        if not os.path.exists(f"{path}/Archives"):
-            os.mkdir(f"{path}/Archives")
-        shutil.move(f"{path}/{file}", f"{path}/Archives/{file}")
+        move_file(file, "Archives")
     elif file.endswith(disk_images):
-        if not os.path.exists(f"{path}/Disk-Images"):
-            os.mkdir(f"{path}/Disk-Images")
-        shutil.move(f"{path}/{file}", f"{path}/Disk-Images/{file}")
+        move_file(file, "Disk Images")
